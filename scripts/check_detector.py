@@ -87,7 +87,7 @@ def main():
     ap.add_argument("folder", help="folder of .jpg images from this camera")
     ap.add_argument("--weights", default=str(ROOT / "models/koel_det_model_v2.pt"))
     ap.add_argument("--imgsz", type=int, help="default: 640 for .pt, the export's size for .onnx/.engine")
-    ap.add_argument("--conf", type=float, default=0.25)
+    ap.add_argument("--conf", type=float, default=0.4)
     ap.add_argument("--rotate", type=int, help="override the station's rotate_deg (test only)")
     a = ap.parse_args()
 

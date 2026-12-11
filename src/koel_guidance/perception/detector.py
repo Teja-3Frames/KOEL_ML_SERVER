@@ -45,7 +45,7 @@ class YoloDetector:
     (.pt: 640). The frame is letterboxed the same way either way, so detections match.
     """
 
-    def __init__(self, weights, imgsz=None, conf: float = 0.25, aliases: dict | None = None,
+    def __init__(self, weights, imgsz=None, conf: float = 0.4, aliases: dict | None = None,
                  device=None):
         from ultralytics import YOLO
         self.model = YOLO(str(weights), task="detect")

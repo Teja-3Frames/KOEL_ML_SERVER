@@ -24,7 +24,7 @@ def main():
     ap.add_argument("video")
     ap.add_argument("--weights", default=str(ROOT / "models/koel_det_model_v2.pt"))
     ap.add_argument("--imgsz", type=int, help="default: 640 for .pt, the export's size for .onnx/.engine")
-    ap.add_argument("--conf", type=float, default=0.25)
+    ap.add_argument("--conf", type=float, default=0.4)
     ap.add_argument("--out")
     a = ap.parse_args()
     out = Path(a.out) if a.out else ROOT / "outputs/video" / (Path(a.video).stem + ".dets.jsonl")
