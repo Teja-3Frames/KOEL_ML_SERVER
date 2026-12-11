@@ -58,7 +58,7 @@ def main():
     ap.add_argument("--weights", default=str(ROOT / "models/koel_v3.engine"))
     ap.add_argument("--procedure", default=str(PROCEDURE))
     ap.add_argument("--hold", type=float, help="event filter hold time, s (default: EventFilter's hold_s)")
-    ap.add_argument("--conf", type=float, default=0.4, help="detector confidence threshold")
+    ap.add_argument("--conf", type=float, default=0.4, help="detector confidence threshold")  # CHANGED 2026-12-11: was 0.25 (see CHANGELOG.md)
     ap.add_argument("--no-display", action="store_true", help="no window (log and files only)")
     ap.add_argument("--scale", type=float, default=0.5, help="window size relative to the camera frame")
     ap.add_argument("--record", action="store_true", help="also save the raw camera video")

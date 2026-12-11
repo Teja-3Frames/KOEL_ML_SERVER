@@ -45,6 +45,7 @@ class YoloDetector:
     (.pt: 640). The frame is letterboxed the same way either way, so detections match.
     """
 
+    # CHANGED 2026-12-11: default conf 0.25 -> 0.4, fewer false detections (see CHANGELOG.md)
     def __init__(self, weights, imgsz=None, conf: float = 0.4, aliases: dict | None = None,
                  device=None):
         from ultralytics import YOLO

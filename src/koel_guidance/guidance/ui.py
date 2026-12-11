@@ -1,5 +1,9 @@
 """Operator screen: a message panel on top, the corrected camera frame below with spots, parts and hands.
 
+CHANGED 2026-12-11 (see CHANGELOG.md): panel moved from the bottom to the top, TrueType font without
+outline, spot colours changed (green = correct part, red = wrong / too early / already there,
+white = empty; before: green = empty, red = any part).
+
 Spot circles (BGR):
   green ring + name        correct part, fitted in the right order
   red ring + WRONG / EARLY wrong part, fitted too early, or already there before the build
