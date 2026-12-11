@@ -1,0 +1,53 @@
+# MSL surrogate board: 52 x 25.5 cm (white foam), 4 positions (P1..P4), 5 components at each.
+# Positions in mm from the board's top-left corner (x along the 52 cm side, y down).
+# Measured by hand on 2026-12-04; every part sits on one line, y = 132.5 mm (revised).
+# P1 x revised 2026-12-04; P2-P4 x confirmed as first measured (2026-12-07).
+#
+# Target id CnPm = component n at position m:
+#   C1 bolt, C2 washer, C3 small bolt, C4 T-nut, C5 pulley
+#
+# Spots in one position are only 11-21 mm apart, so radius_mm is kept at 5 mm to stop
+# neighbouring spots overlapping (C3-C4 are only 11-13 mm apart). Bolt (C1) and pulley (C5)
+# spots use 8 mm: their box centres were seen 5-6.4 mm off on the v3 videos (2026-12-07):
+# the bolt is long and slides in its slot, the pulley is the widest part. Their neighbours
+# are 19-21 mm away, so 8 mm can't overlap. Check this against real detections; parts wider than
+# 10 mm (e.g. the pulley) are still assigned by their centre point.
+schema_version: assembly_template_v1
+template_id: msl_board_v1
+units: mm
+size_mm: [520, 255]
+
+placement: fixed_orientation
+max_rotation_deg: 30
+
+landmarks:
+  - {id: corner_tl, xy: [0, 0]}
+  - {id: corner_tr, xy: [520, 0]}
+  - {id: corner_br, xy: [520, 255]}
+  - {id: corner_bl, xy: [0, 255]}
+
+targets:
+  # position 1
+  - {id: C1P1, xy: [29, 132.5],  radius_mm: 8}
+  - {id: C2P1, xy: [48, 132.5],  radius_mm: 5}
+  - {id: C3P1, xy: [67, 132.5],  radius_mm: 5}
+  - {id: C4P1, xy: [80, 132.5],  radius_mm: 5}
+  - {id: C5P1, xy: [100, 132.5], radius_mm: 8}
+  # position 2
+  - {id: C1P2, xy: [158, 132.5], radius_mm: 8}
+  - {id: C2P2, xy: [179, 132.5], radius_mm: 5}
+  - {id: C3P2, xy: [196, 132.5], radius_mm: 5}
+  - {id: C4P2, xy: [209, 132.5], radius_mm: 5}
+  - {id: C5P2, xy: [228, 132.5], radius_mm: 8}
+  # position 3
+  - {id: C1P3, xy: [288, 132.5], radius_mm: 8}
+  - {id: C2P3, xy: [309, 132.5], radius_mm: 5}
+  - {id: C3P3, xy: [327, 132.5], radius_mm: 5}
+  - {id: C4P3, xy: [338, 132.5], radius_mm: 5}
+  - {id: C5P3, xy: [359, 132.5], radius_mm: 8}
+  # position 4
+  - {id: C1P4, xy: [419, 132.5], radius_mm: 8}
+  - {id: C2P4, xy: [439, 132.5], radius_mm: 5}
+  - {id: C3P4, xy: [457, 132.5], radius_mm: 5}
+  - {id: C4P4, xy: [470, 132.5], radius_mm: 5}
+  - {id: C5P4, xy: [489, 132.5], radius_mm: 8}

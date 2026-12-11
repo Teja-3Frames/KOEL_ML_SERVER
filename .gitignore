@@ -1,0 +1,12 @@
+# environments / caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+# run outputs and large files (models are kept on the servers, not in git)
+outputs/
+models/*.pt
+models/*.onnx
+models/*.engine
+*.mp4

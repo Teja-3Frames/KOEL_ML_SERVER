@@ -1,0 +1,35 @@
+# Surrogate procedure: 4 washers, then 4 springs, then 2 bolts.
+# Unknown keys, duplicate ids or unknown targets fail on load.
+schema_version: procedure_v1
+procedure_id: surrogate_v1
+template: surrogate_plate_v1
+
+# Every component class the detector can report.
+components: [washer, spring, bolt]
+
+steps:
+  - id: washers
+    title: Place 4 washers
+    component: washer
+    targets: [L1, L2, L3, L4]       # any order within the step
+    critical: true                  # later steps get no credit until this is complete
+
+  - id: springs
+    title: Place 4 springs
+    component: spring
+    targets: [S1, S2, S3, S4]
+    requires: [washers]
+    critical: true
+
+  - id: bolts
+    title: Fit 2 bolts
+    component: bolt
+    targets: [B1, B2]
+    requires: [springs]
+    critical: true
+
+policy:
+  on_wrong_component: halt           # halt | warn
+  on_preexisting_part: halt          # a part already present when the build starts
+  verify_timeout_s: 10.0             # PRESENT_UNVERIFIED this long -> step UNVERIFIED -> review
+  review_roles: [operator, quality_inspector]   # POC: operator may review; production: quality_inspector only

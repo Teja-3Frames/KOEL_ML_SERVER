@@ -1,0 +1,28 @@
+schema_version: camera_calibration_v1
+camera: fixed_top
+image_size:
+- 2304
+- 1296
+camera_matrix:
+- - 2416.9071
+  - 0.0
+  - 1137.0839
+- - 0.0
+  - 2417.1186
+  - 369.1733
+- - 0.0
+  - 0.0
+  - 1.0
+dist_coeffs:
+- -0.397082
+- 0.144486
+- 5.8e-05
+- -0.000823
+- 0.092128
+rms_px: 0.3672
+images_used: 53
+pattern:
+  inner_corners:
+  - 6
+  - 9
+  square_mm: 25.0

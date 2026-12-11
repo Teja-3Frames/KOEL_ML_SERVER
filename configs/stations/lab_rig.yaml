@@ -1,0 +1,11 @@
+# Interim lab rig. Camera settings only: no bins, no pixel regions.
+# Target positions come from the assembly template once the plate is located.
+schema_version: station_v1
+station_id: lab_rig_1
+cameras:
+  - id: fixed_top
+    source: rtsp://CAMERA_IP/stream1   # 8 MP office IP camera, ~1 m above the table
+    role: overview
+    fps: 15
+    calibration: fixed_top_calibration.yaml   # lens model from scripts/calibrate_camera.py; applied before rotation
+    rotate_deg: 180   # camera faces the operator: turn frames so the board's top-left is top-left

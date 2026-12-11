@@ -1,0 +1,34 @@
+# Drawing of the surrogate base plate.
+# All positions are in mm, measured from the plate's top-left corner (x right, y down).
+# PLACEHOLDER NUMBERS: replace them with measurements from the real surrogate.
+schema_version: assembly_template_v1
+template_id: surrogate_plate_v1
+units: mm
+size_mm: [300, 200]
+
+# The plate is always placed the same way round; only a small tilt is expected.
+# The 4 detected corners are ordered by image position (x+y and y-x), which is valid
+# while the tilt stays under max_rotation_deg. If plates can ever go in turned 180
+# degrees, set placement: any_orientation and add a landmark with asymmetric: true.
+placement: fixed_orientation
+max_rotation_deg: 30
+
+# Plate corners in the order TL, TR, BR, BL: the points the homography is built from.
+landmarks:
+  - {id: corner_tl, xy: [0, 0]}
+  - {id: corner_tr, xy: [300, 0]}
+  - {id: corner_br, xy: [300, 200]}
+  - {id: corner_bl, xy: [0, 200]}
+
+# Spots where a component is fitted. radius_mm sets the crop checked around each spot.
+targets:
+  - {id: L1, xy: [60, 50],   radius_mm: 12}
+  - {id: L2, xy: [120, 50],  radius_mm: 12}
+  - {id: L3, xy: [180, 50],  radius_mm: 12}
+  - {id: L4, xy: [240, 50],  radius_mm: 12}
+  - {id: S1, xy: [60, 110],  radius_mm: 15}
+  - {id: S2, xy: [120, 110], radius_mm: 15}
+  - {id: S3, xy: [180, 110], radius_mm: 15}
+  - {id: S4, xy: [240, 110], radius_mm: 15}
+  - {id: B1, xy: [100, 170], radius_mm: 15}
+  - {id: B2, xy: [200, 170], radius_mm: 15}

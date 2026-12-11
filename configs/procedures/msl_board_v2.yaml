@@ -1,0 +1,154 @@
+# MSL surrogate board, strict order: component C1 at P1, P2, P3, P4; then C2 at P1..P4; ... C5.
+# One step per spot, each requiring the one before, so fitting any spot early is OUT_OF_SEQUENCE (halt).
+# Same parts as msl_board_v1 (which lets the 4 positions of a component go in any order).
+schema_version: procedure_v1
+procedure_id: msl_board_v2
+template: msl_board_v1
+
+components: [bolt, washer, small_bolt, tnut, pulley]
+
+steps:
+  - id: c1p1
+    title: Fit bolt at position 1
+    component: bolt
+    targets: [C1P1]
+    critical: true
+
+  - id: c1p2
+    title: Fit bolt at position 2
+    component: bolt
+    targets: [C1P2]
+    requires: [c1p1]
+    critical: true
+
+  - id: c1p3
+    title: Fit bolt at position 3
+    component: bolt
+    targets: [C1P3]
+    requires: [c1p2]
+    critical: true
+
+  - id: c1p4
+    title: Fit bolt at position 4
+    component: bolt
+    targets: [C1P4]
+    requires: [c1p3]
+    critical: true
+
+  - id: c2p1
+    title: Fit washer at position 1
+    component: washer
+    targets: [C2P1]
+    requires: [c1p4]
+    critical: true
+
+  - id: c2p2
+    title: Fit washer at position 2
+    component: washer
+    targets: [C2P2]
+    requires: [c2p1]
+    critical: true
+
+  - id: c2p3
+    title: Fit washer at position 3
+    component: washer
+    targets: [C2P3]
+    requires: [c2p2]
+    critical: true
+
+  - id: c2p4
+    title: Fit washer at position 4
+    component: washer
+    targets: [C2P4]
+    requires: [c2p3]
+    critical: true
+
+  - id: c3p1
+    title: Fit small bolt at position 1
+    component: small_bolt
+    targets: [C3P1]
+    requires: [c2p4]
+    critical: true
+
+  - id: c3p2
+    title: Fit small bolt at position 2
+    component: small_bolt
+    targets: [C3P2]
+    requires: [c3p1]
+    critical: true
+
+  - id: c3p3
+    title: Fit small bolt at position 3
+    component: small_bolt
+    targets: [C3P3]
+    requires: [c3p2]
+    critical: true
+
+  - id: c3p4
+    title: Fit small bolt at position 4
+    component: small_bolt
+    targets: [C3P4]
+    requires: [c3p3]
+    critical: true
+
+  - id: c4p1
+    title: Fit T-nut at position 1
+    component: tnut
+    targets: [C4P1]
+    requires: [c3p4]
+    critical: true
+
+  - id: c4p2
+    title: Fit T-nut at position 2
+    component: tnut
+    targets: [C4P2]
+    requires: [c4p1]
+    critical: true
+
+  - id: c4p3
+    title: Fit T-nut at position 3
+    component: tnut
+    targets: [C4P3]
+    requires: [c4p2]
+    critical: true
+
+  - id: c4p4
+    title: Fit T-nut at position 4
+    component: tnut
+    targets: [C4P4]
+    requires: [c4p3]
+    critical: true
+
+  - id: c5p1
+    title: Fit pulley at position 1
+    component: pulley
+    targets: [C5P1]
+    requires: [c4p4]
+    critical: true
+
+  - id: c5p2
+    title: Fit pulley at position 2
+    component: pulley
+    targets: [C5P2]
+    requires: [c5p1]
+    critical: true
+
+  - id: c5p3
+    title: Fit pulley at position 3
+    component: pulley
+    targets: [C5P3]
+    requires: [c5p2]
+    critical: true
+
+  - id: c5p4
+    title: Fit pulley at position 4
+    component: pulley
+    targets: [C5P4]
+    requires: [c5p3]
+    critical: true
+
+policy:
+  on_wrong_component: halt
+  on_preexisting_part: halt
+  verify_timeout_s: 10.0
+  review_roles: [operator, quality_inspector]   # POC: operator may review

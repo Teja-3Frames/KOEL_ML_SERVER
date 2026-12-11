@@ -1,0 +1,49 @@
+# MSL surrogate board, fitted by component type:
+# all 4 bolts, then all 4 washers, small bolts, T-nuts, pulleys.
+# Within a step the 4 positions may be done in any order.
+schema_version: procedure_v1
+procedure_id: msl_board_v1
+template: msl_board_v1
+
+components: [bolt, washer, small_bolt, tnut, pulley]
+
+steps:
+  - id: bolts
+    title: Fit 4 bolts
+    component: bolt
+    targets: [C1P1, C1P2, C1P3, C1P4]
+    critical: true
+
+  - id: washers
+    title: Fit 4 washers
+    component: washer
+    targets: [C2P1, C2P2, C2P3, C2P4]
+    requires: [bolts]
+    critical: true
+
+  - id: small_bolts
+    title: Fit 4 small bolts
+    component: small_bolt
+    targets: [C3P1, C3P2, C3P3, C3P4]
+    requires: [washers]
+    critical: true
+
+  - id: tnuts
+    title: Fit 4 T-nuts
+    component: tnut
+    targets: [C4P1, C4P2, C4P3, C4P4]
+    requires: [small_bolts]
+    critical: true
+
+  - id: pulleys
+    title: Fit 4 pulleys
+    component: pulley
+    targets: [C5P1, C5P2, C5P3, C5P4]
+    requires: [tnuts]
+    critical: true
+
+policy:
+  on_wrong_component: halt
+  on_preexisting_part: halt
+  verify_timeout_s: 10.0
+  review_roles: [operator, quality_inspector]   # POC: operator may review

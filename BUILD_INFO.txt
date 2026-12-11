@@ -1,0 +1,21 @@
+KOEL assembly guidance - build 20261208
+
+Contents
+  src/        koel_guidance package: config, events, engine, perception, ledger
+  configs/    MSL board template, procedures (v2 = configured order C1 P1->P4, then C2 ...), station + camera calibration
+  scripts/    run_live (live camera), detect_video, replay_video, render_video, run_all_videos.sh,
+              export_model, calibrate_camera, check_*
+  sim/        scripted operator for tests
+  tests/      pytest suite
+  models/koel_v3.pt     detector v3 (YOLO26m, 28 classes incl. hand), optimizer stripped for inference (44 MB)
+  models/koel_v3.onnx   same model, ONNX 640x640 (runs without TensorRT, e.g. on CPU)
+
+Not included: the TensorRT .engine (build it on the target machine: scripts/export_model.py),
+environments, outputs/, recorded videos.
+
+Start here: QUICKSTART.md (install, check, run on videos, run live on the camera, settings, troubleshooting).
+Full documentation: README.md.
+Camera calibration (configs/stations/fixed_top_calibration.yaml) is valid only for the same camera,
+mount, zoom, focus and a 2304x1296 stream.
+Live camera: scripts/run_live.py (QUICKSTART.md section 6). Tested on recordings at real speed;
+not yet run against the live camera. The camera URL is read from KOEL_CAMERA_URL, never from a file.
