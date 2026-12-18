@@ -221,3 +221,17 @@ def test_reader_part_carried_over_a_fitted_spot_hides_it():
     r = read_spots(LOCK, [pulley], PROC.components, held={"C4P1": "tnut"})
     assert r["C4P1"] == SpotReading(Reading.OCCLUDED, why="covered")
     assert read_spots(LOCK, [pulley], PROC.components)["C4P1"].reading == Reading.EMPTY   # nothing fitted: empty
+
+
+def test_reader_removal_needs_the_empty_mark():
+    """CHANGED 2026-12-18: a fitted part that disappears with its empty pen mark NOT in view is
+    covered (forearm across the board, a leg, a head over the camera), not removed. Seen live
+    17 Dec: 159 false removals, mostly under a forearm the detector did not call "hand"."""
+    held = {"C1P4": "bolt"}
+    r = read_spots(LOCK, [], PROC.components, held=held)
+    assert r["C1P4"] == SpotReading(Reading.OCCLUDED, why="unseen")          # nothing seen: covered
+    assert r["C1P3"].reading == Reading.EMPTY                                # empty spots work as before
+    r = read_spots(LOCK, [spot_det("C1P4")], PROC.components, held=held)
+    assert r["C1P4"].reading == Reading.EMPTY                                # mark seen: really removed
+    assert read_spots(LOCK, [], PROC.components, held=held,
+                      removal_needs_mark=False)["C1P4"].reading == Reading.EMPTY   # old behaviour

@@ -8,6 +8,28 @@ To put a change on dristi: `git pull` in the project folder there, then restart 
 
 ---
 
+## 2026-12-18 — A fitted part only counts as removed when its empty pen mark is seen
+**Why:** live run 17 Dec 16:53 (koel_v10) had 159 false "removed" events and halted again and
+again. A forearm stretched across the board, a leg, or a head over the camera hides the parts,
+but the detector only calls the hand itself "hand". The hidden parts read EMPTY → REMOVED, and
+when the arm lifts they "reappear" → "fitted too early" halts. A real removal always uncovers
+the empty pen mark; in the false ones it was never seen.
+**Files:** `src/koel_guidance/perception/target_reader.py`, `tests/test_spot_reader.py`
+**What changed:** `read_spots(..., removal_needs_mark=True)`: a spot that holds a part reads
+EMPTY only when its spot class (p<m>c<n>) is detected there; otherwise OCCLUDED ("unseen", no
+information; after 3 s the filter makes it UNCERTAIN). Empty spots work as before, so a part
+fitted too early or on the wrong spot is still caught at once. `removal_needs_mark=False` gives
+the old behaviour.
+**Tested (replay of the live detections, hold 0.8):**
+
+| Run | Before | After |
+|---|---|---|
+| 17 Dec 16:53, v10 | 114 removed, ended HALTED | 80 removed, 9 halts, all real wrong / out-of-order placements |
+| 17 Dec 10:38, v10 | halted at C4P1 | COMPLETED (only real halts) |
+| 16 Dec 12:34, v10 | 11 false halts | 0 halts |
+
+All 136 tests pass.
+
 ## 2026-12-11 — Detector confidence 0.25 → 0.4
 **Why:** fewer weak / false detections in the live run.
 **Files:** `scripts/run_live.py`, `src/koel_guidance/perception/detector.py`,

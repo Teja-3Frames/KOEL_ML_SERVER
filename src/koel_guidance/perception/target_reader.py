@@ -9,6 +9,8 @@ Decided from COMPONENT detections at the configured spot positions. Per spot, in
                                     -> UNCERTAIN                   (something there, not sure what)
     fitted spot under another loose part's box -> OCCLUDED (why="covered"): a part carried over it
     no component on the spot        -> EMPTY
+      (but a spot that HOLDS a part needs its empty pen mark seen; otherwise OCCLUDED
+       why="unseen": an arm / body / head covering it is not a removal. CHANGED 2026-12-18)
 
 Spot classes (p<m>c<n>) are not used here by default: they proved unreliable as evidence of
 an empty spot. With use_spot_classes=True the older rule applies: EMPTY needs the spot class
@@ -42,11 +44,17 @@ class SpotReading:
 def read_spots(lock: BoardLock, dets: list[Detection], components, *, hand_cls: str = "hand",
                part_conf: float = 0.5, spot_conf: float = 0.4, spot_max_mm: float = 8.0,
                hand_margin_mm: float = 5.0, slack: float = 1.0,
-               use_spot_classes: bool = False, held: dict[str, str] | None = None) -> dict[str, SpotReading]:
+               use_spot_classes: bool = False, held: dict[str, str] | None = None,
+               removal_needs_mark: bool = True) -> dict[str, SpotReading]:
     """Reading for every spot of the lock's template, from mapped detections of one frame.
 
     `held`: target -> component for spots whose current stable reading is that part (from the
     event filter). Only those can be kept by a covering box (see below); it never creates a fit.
+
+    `removal_needs_mark` (CHANGED 2026-12-18, see CHANGELOG.md): a spot in `held` reads EMPTY only
+    when its spot class (the empty pen mark) is seen there. A part missing with no mark in view
+    means something covers the spot (a forearm across the board, a leg, a head over the camera),
+    which the detector does not call "hand": OCCLUDED why="unseen", not a removal.
     """
     t = lock.template
     margin = hand_margin_mm * lock.px_per_mm
@@ -78,7 +86,8 @@ def read_spots(lock: BoardLock, dets: list[Detection], components, *, hand_cls: 
         hidden.update(tid for tid in covered if held[tid] != d.cls)
 
     spot_seen: dict[str, float] = {}
-    spot_dets = [d for d in dets if use_spot_classes and d.spot_target in t.targets and d.conf >= spot_conf]
+    need_marks = use_spot_classes or (removal_needs_mark and bool(held))   # CHANGED 2026-12-18
+    spot_dets = [d for d in dets if need_marks and d.spot_target in t.targets and d.conf >= spot_conf]
     if spot_dets:
         mm = lock.to_mm([d.xy for d in spot_dets])
         for d, (x, y) in zip(spot_dets, mm):
@@ -97,6 +106,9 @@ def read_spots(lock: BoardLock, dets: list[Detection], components, *, hand_cls: 
                         else SpotReading(Reading.UNCERTAIN, None, d.conf, "low_conf"))
         elif tid in hidden:
             out[tid] = SpotReading(Reading.OCCLUDED, why="covered")
+        elif removal_needs_mark and not use_spot_classes and tid in held:   # CHANGED 2026-12-18
+            out[tid] = (SpotReading(Reading.EMPTY, None, spot_seen[tid]) if tid in spot_seen
+                        else SpotReading(Reading.OCCLUDED, why="unseen"))
         elif not use_spot_classes:
             out[tid] = SpotReading(Reading.EMPTY)
         elif tid in spot_seen:
